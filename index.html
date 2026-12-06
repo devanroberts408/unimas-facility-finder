@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIMAS Facility Finder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="dashboard">
+
+    <!-- Left sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">UF</div>
+        <h1>UNIMAS Facility Finder</h1>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-link active" data-section="dashboard">Dashboard</a>
+        <a href="#" class="nav-link" data-section="facilities">Facilities</a>
+        <a href="#" class="nav-link" data-section="map">Campus Map</a>
+        <a href="#" class="nav-link" data-section="analytics">Analytics</a>
+        <a href="#" class="nav-link" data-section="bookings">Bookings</a>
+        <a href="#" class="nav-link" data-section="admin">Admin Panel</a>
+        <a href="#" class="nav-link" data-section="about">About</a>
+
+        <!-- Notification bell -->
+        <div class="notif-wrap">
+          <button id="notifBell" class="notif-bell" title="Notifications">
+            <span class="notif-icon">🔔</span>
+            <span id="notifBadge" class="notif-badge hidden">0</span>
+          </button>
+
+          <!-- Dropdown panel -->
+          <div id="notifPanel" class="notif-panel hidden">
+            <div class="notif-panel-head">
+              <h3>Notifications</h3>
+              <div class="notif-panel-actions">
+                <button id="notifMarkAll" class="notif-small-btn">Mark All as Read</button>
+                <button id="notifClear" class="notif-small-btn">Clear</button>
+              </div>
+            </div>
+            <ul id="notifList" class="notif-list">
+              <!-- Notifications are added by JavaScript -->
+            </ul>
+            <p class="notif-footnote">
+              Notifications are stored locally in this browser and are not
+              delivered between different users or devices.
+            </p>
+          </div>
+        </div>
+      </nav>
+
+      <p class="sidebar-footer">Campus Facility Management</p>
+    </aside>
+
+    <!-- Main content area -->
+    <main class="main-content">
+
+      <!-- Dashboard section -->
+      <section id="section-dashboard" class="page-section">
+        <header class="page-header">
+          <h2>Welcome to UNIMAS Facility Finder</h2>
+          <p>Check the availability of campus facilities in real time.
+             Use the menu on the left to browse facilities or update their status.</p>
+        </header>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-number" id="statTotal">0</span>
+            <span class="stat-label">Total Facilities</span>
+          </div>
+          <div class="stat-card stat-green">
+            <span class="stat-number" id="statAvailable">0</span>
+            <span class="stat-label">Available</span>
+          </div>
+          <div class="stat-card stat-orange">
+            <span class="stat-number" id="statOccupied">0</span>
+            <span class="stat-label">Occupied</span>
+          </div>
+          <div class="stat-card stat-red">
+            <span class="stat-number" id="statClosed">0</span>
+            <span class="stat-label">Closed</span>
+          </div>
+        </div>
+
+        <div class="stats-grid occupancy-stats">
+          <div class="stat-card">
+            <span class="stat-number" id="statCapacity">0</span>
+            <span class="stat-label">Total Capacity</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="statOccupants">0</span>
+            <span class="stat-label">Current Occupants</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="statRemaining">0</span>
+            <span class="stat-label">Remaining Spaces</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="statOverall">0%</span>
+            <span class="stat-label">Overall Occupancy</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Facilities section -->
+      <section id="section-facilities" class="page-section">
+        <header class="page-header">
+          <h2>Facilities</h2>
+          <p>Browse all campus facilities and their current availability.</p>
+        </header>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search for a facility..." />
+        </div>
+
+        <div id="facilityList" class="facility-grid">
+          <!-- Facility cards are added by JavaScript -->
+        </div>
+
+        <!-- Shown when no facility matches the search -->
+        <p id="noResults" class="no-results hidden">No facilities found.</p>
+      </section>
+
+      <!-- Campus map section -->
+      <section id="section-map" class="page-section">
+        <header class="page-header">
+          <h2>Campus Map</h2>
+          <p>Click a marker to see the facility's details and availability.</p>
+        </header>
+
+        <p class="map-disclaimer">
+          Note: This map is an illustrative prototype only.
+          It does not show accurate geographical locations.
+        </p>
+
+        <div class="map-layout">
+
+          <!-- Illustrated campus map -->
+          <div class="campus-map-wrapper">
+            <div class="campus-map" id="campusMap">
+              <!-- Decorative campus scenery -->
+              <div class="map-road map-road-horizontal"></div>
+              <div class="map-road map-road-vertical"></div>
+              <div class="map-lake"></div>
+              <div class="map-tree map-tree-1"></div>
+              <div class="map-tree map-tree-2"></div>
+              <div class="map-tree map-tree-3"></div>
+
+              <!-- Map labels -->
+              <span class="map-label" style="left: 4%; top: 47%;">Central Road</span>
+              <span class="map-label" style="left: 47%; top: 8%;">Campus Road</span>
+              <span class="map-label map-label-lake">UNIMAS Lake</span>
+
+              <!-- Facility markers are added by JavaScript -->
+            </div>
+
+            <!-- Colour legend + Reset button -->
+            <div class="map-footer">
+              <div class="map-legend">
+                <span class="legend-item"><span class="list-dot list-dot-available"></span> Available</span>
+                <span class="legend-item"><span class="list-dot list-dot-occupied"></span> Occupied</span>
+                <span class="legend-item"><span class="list-dot list-dot-closed"></span> Closed</span>
+              </div>
+              <button id="resetMapButton" class="reset-button">Reset Map</button>
+            </div>
+          </div>
+
+          <!-- Facility list beside the map -->
+          <div class="map-side-list">
+            <h3>Facilities on this map</h3>
+            <ul id="mapFacilityList">
+              <!-- List items are added by JavaScript -->
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Booking section -->
+      <section id="section-bookings" class="page-section">
+        <header class="page-header">
+          <h2>Facility Booking</h2>
+          <p>Request a booking for a campus facility. The administrator
+             will review and approve or reject your request.</p>
+        </header>
+
+        <p class="map-disclaimer">
+          Note: This is a prototype. Bookings are stored only in this browser
+          (localStorage) and are not shared between different devices.
+        </p>
+
+        <div class="admin-card">
+          <h3 class="booking-form-title">New Booking Request</h3>
+
+          <div class="admin-controls">
+            <label class="admin-field">
+              <span>Facility</span>
+              <select id="bookingFacility">
+                <option value="University Library">University Library</option>
+                <option value="Computer Laboratory">Computer Laboratory</option>
+                <option value="Discussion Room">Discussion Room</option>
+                <option value="Basketball Court">Basketball Court</option>
+              </select>
+            </label>
+
+            <label class="admin-field">
+              <span>Date</span>
+              <input type="date" id="bookingDate" />
+            </label>
+          </div>
+
+          <div class="admin-controls">
+            <label class="admin-field">
+              <span>Start Time</span>
+              <input type="time" id="bookingStart" />
+            </label>
+
+            <label class="admin-field">
+              <span>End Time</span>
+              <input type="time" id="bookingEnd" />
+            </label>
+          </div>
+
+          <div class="admin-controls">
+            <label class="admin-field">
+              <span>Student Name</span>
+              <input type="text" id="bookingName" placeholder="e.g. Ahmad bin Ali" />
+            </label>
+
+            <label class="admin-field">
+              <span>Purpose</span>
+              <input type="text" id="bookingPurpose" placeholder="e.g. Group study session" />
+            </label>
+          </div>
+
+          <button id="bookingSubmit" class="admin-button">Submit Booking</button>
+
+          <p id="bookingMessage" class="admin-message hidden"></p>
+        </div>
+
+        <div class="chart-card">
+          <h3>My Bookings</h3>
+          <p class="chart-highlight">Your booking requests and their current status.</p>
+          <ul id="studentBookingList" class="booking-list">
+            <!-- Bookings are added by JavaScript -->
+          </ul>
+        </div>
+      </section>
+
+      <!-- Analytics section -->
+      <section id="section-analytics" class="page-section">
+        <header class="page-header">
+          <h2>Facility Usage Analytics</h2>
+          <p>Occupancy statistics calculated automatically from the current facility data.</p>
+        </header>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-number" id="analyticsOccupants">0</span>
+            <span class="stat-label">Total Current Occupants</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="analyticsRemaining">0</span>
+            <span class="stat-label">Total Remaining Spaces</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="analyticsOverall">0%</span>
+            <span class="stat-label">Overall Campus Occupancy</span>
+          </div>
+          <div class="stat-card stat-orange">
+            <span class="stat-number" id="analyticsMost">-</span>
+            <span class="stat-label">Most Occupied Facility</span>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h3>Occupancy Percentage by Facility</h3>
+          <p class="chart-highlight">
+            Most occupied: <strong id="mostOccupiedName">-</strong>
+            &nbsp;|&nbsp;
+            Least occupied: <strong id="leastOccupiedName">-</strong>
+          </p>
+          <div class="bar-chart" id="percentChart">
+            <!-- Bars are added by JavaScript -->
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h3>Current Occupants by Facility</h3>
+          <div class="bar-chart" id="occupantsChart">
+            <!-- Bars are added by JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- About section -->
+      <section id="section-about" class="page-section">
+        <header class="page-header">
+          <h2>About This Project</h2>
+          <p>UNIMAS Facility Finder - a student project prototype.</p>
+        </header>
+
+        <div class="chart-card">
+          <h3>The Problem</h3>
+          <p class="about-text">
+            Students at UNIMAS often waste time walking across campus to find
+            out whether a library, computer lab, discussion room or sports
+            facility is open, free or overcrowded. There is no single place
+            to check availability before making the trip.
+          </p>
+        </div>
+
+        <div class="chart-card">
+          <h3>What This System Does</h3>
+          <ul class="about-list">
+            <li>Shows every campus facility with its availability status
+                (Available, Occupied, Closed).</li>
+            <li>Displays live occupancy levels, remaining spaces and
+                progress bars for each facility.</li>
+            <li>Provides an illustrated campus map with clickable,
+                colour-coded markers.</li>
+            <li>Publishes operating schedules and shows whether each
+                facility is within its operating hours right now.</li>
+            <li>Lets students request facility bookings and administrators
+                approve or reject them.</li>
+            <li>Summarises everything with usage analytics and keeps
+                everyone informed through notifications.</li>
+          </ul>
+        </div>
+
+        <div class="chart-card">
+          <h3>Intended Users</h3>
+          <p class="about-text">
+            <strong>Students</strong> use the dashboard, map and booking form
+            to find available facilities before travelling to them.
+            <strong>Facility administrators</strong> use the Admin Panel to
+            update availability, record occupancy, manage operating schedules
+            and review booking requests.
+          </p>
+        </div>
+
+        <div class="chart-card">
+          <h3>Prototype Notice</h3>
+          <p class="about-text">
+            This website is a <strong>frontend prototype built with plain
+            HTML, CSS and JavaScript</strong>. All facility data, bookings and
+            notifications are <strong>samples stored in your browser's
+            LocalStorage</strong> only. It is <strong>not connected to live
+            UNIMAS facility systems</strong>, does not include a database,
+            login system or backend, and data is not shared between different
+            devices or users.
+          </p>
+        </div>
+      </section>
+
+      <!-- Admin panel section -->
+      <section id="section-admin" class="page-section">
+        <header class="page-header">
+          <h2>Admin Panel</h2>
+          <p>Update the availability of a facility below.</p>
+        </header>
+
+        <div class="admin-card">
+          <div class="admin-controls">
+            <label class="admin-field">
+              <span>Facility</span>
+              <select id="adminFacility">
+                <option value="University Library">University Library</option>
+                <option value="Computer Laboratory">Computer Laboratory</option>
+                <option value="Discussion Room">Discussion Room</option>
+                <option value="Basketball Court">Basketball Court</option>
+              </select>
+            </label>
+
+            <label class="admin-field">
+              <span>New Status</span>
+              <select id="adminStatus">
+                <option value="Available">Available</option>
+                <option value="Occupied">Occupied</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </label>
+
+            <button id="updateButton" class="admin-button">Update Status</button>
+          </div>
+
+          <p id="adminMessage" class="admin-message hidden"></p>
+
+          <h3 class="admin-subheading">Update Occupancy</h3>
+
+          <div class="admin-controls">
+            <label class="admin-field">
+              <span>Facility</span>
+              <select id="occupancyFacility">
+                <option value="University Library">University Library</option>
+                <option value="Computer Laboratory">Computer Laboratory</option>
+                <option value="Discussion Room">Discussion Room</option>
+                <option value="Basketball Court">Basketball Court</option>
+              </select>
+            </label>
+
+            <label class="admin-field">
+              <span>Current Occupants</span>
+              <input type="number" id="occupancyInput" min="0"
+                     placeholder="e.g. 25" />
+            </label>
+
+            <button id="occupancyButton" class="admin-button">Update Occupancy</button>
+          </div>
+
+          <p id="occupancyMessage" class="admin-message hidden"></p>
+
+          <h3 class="admin-subheading">Edit Operating Schedule</h3>
+
+          <div class="admin-controls">
+            <label class="admin-field">
+              <span>Facility</span>
+              <select id="scheduleFacility">
+                <option value="University Library">University Library</option>
+                <option value="Computer Laboratory">Computer Laboratory</option>
+                <option value="Discussion Room">Discussion Room</option>
+                <option value="Basketball Court">Basketball Court</option>
+              </select>
+            </label>
+
+            <label class="admin-field">
+              <span>Opens At</span>
+              <input type="time" id="scheduleOpen" />
+            </label>
+
+            <label class="admin-field">
+              <span>Closes At</span>
+              <input type="time" id="scheduleClose" />
+            </label>
+          </div>
+
+          <div class="schedule-days">
+            <span class="schedule-days-title">Operating Days</span>
+            <label class="schedule-day">
+              <input type="checkbox" class="schedule-day-check" value="0" /> Sun
+            </label>
+            <label class="schedule-day">
+              <input type="checkbox" class="schedule-day-check" value="1" checked /> Mon
+            </label>
+            <label class="schedule-day">
+              <input type="checkbox" class="schedule-day-check" value="2" checked /> Tue
+            </label>
+            <label class="schedule-day">
+              <input type="checkbox" class="schedule-day-check" value="3" checked /> Wed
+            </label>
+            <label class="schedule-day">
+              <input type="checkbox" class="schedule-day-check" value="4" checked /> Thu
+            </label>
+            <label class="schedule-day">
+              <input type="checkbox" class="schedule-day-check" value="5" checked /> Fri
+            </label>
+            <label class="schedule-day">
+              <input type="checkbox" class="schedule-day-check" value="6" checked /> Sat
+            </label>
+          </div>
+
+          <button id="scheduleSave" class="admin-button">Save Schedule</button>
+
+          <p id="scheduleMessage" class="admin-message hidden"></p>
+
+          <h3 class="admin-subheading">Booking Management</h3>
+          <p class="admin-note">Review student booking requests below.</p>
+
+          <ul id="adminBookingList" class="booking-list">
+            <!-- Booking requests are added by JavaScript -->
+          </ul>
+
+          <h3 class="admin-subheading">Demo Data</h3>
+          <p class="admin-note">
+            Restore the original sample data. This clears all bookings,
+            notifications, statuses, occupancy and schedule changes stored
+            in this browser.
+          </p>
+          <button id="resetDemoButton" class="reset-button">Reset Demo Data</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

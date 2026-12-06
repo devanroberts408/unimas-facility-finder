@@ -1,0 +1,1117 @@
+/* Basic reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --navy: #1e3a8a;
+  --navy-dark: #172d6b;
+  --navy-light: #f0f4ff;
+  --border: #dde3f0;
+  --text: #1a1a1a;
+  --text-muted: #64748b;
+  --green: #16a34a;
+  --orange: #d97706;
+  --red: #b91c1c;
+}
+
+body {
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  background-color: #f5f7fb;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* ===== Dashboard layout: sidebar + main ===== */
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===== Left sidebar ===== */
+.sidebar {
+  width: 250px;
+  background-color: var(--navy);
+  color: #ffffff;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.logo-mark {
+  width: 42px;
+  height: 42px;
+  background-color: #ffffff;
+  color: var(--navy);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.sidebar-logo h1 {
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-link {
+  color: #c7d2fe;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.nav-link.active {
+  background-color: #ffffff;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  font-size: 0.75rem;
+  color: #93a5d8;
+}
+
+/* ===== Main content ===== */
+.main-content {
+  flex: 1;
+  padding: 32px 40px;
+  max-width: 1100px;
+}
+
+.page-header {
+  margin-bottom: 28px;
+}
+
+.page-header h2 {
+  color: var(--navy);
+  font-size: 1.7rem;
+  margin-bottom: 6px;
+}
+
+.page-header p {
+  color: var(--text-muted);
+  max-width: 640px;
+}
+
+/* ===== Statistic cards ===== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(30, 58, 138, 0.08);
+  border-top: 4px solid var(--navy);
+}
+
+.stat-card.stat-green  { border-top-color: var(--green); }
+.stat-card.stat-orange { border-top-color: var(--orange); }
+.stat-card.stat-red    { border-top-color: var(--red); }
+
+/* Second row of stat cards (occupancy totals) */
+.occupancy-stats {
+  margin-top: 20px;
+}
+
+.stat-number {
+  display: block;
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: var(--navy);
+}
+
+.stat-label {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ===== Search bar ===== */
+.search-box {
+  max-width: 480px;
+  margin-bottom: 24px;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  background-color: #ffffff;
+}
+
+#searchInput:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+}
+
+/* ===== Facility grid and cards ===== */
+.facility-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 2px 8px rgba(30, 58, 138, 0.08);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(30, 58, 138, 0.14);
+}
+
+.card h2 {
+  color: var(--navy);
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.card .location {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+}
+
+/* Availability status badges */
+.status {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.status-available { background-color: var(--green); }
+.status-occupied  { background-color: var(--orange); }
+.status-closed    { background-color: var(--red); }
+
+/* ===== Occupancy info on cards and popups ===== */
+.occupancy {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.occupancy-text {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.occupancy-spaces {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background-color: #e8edf6;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s;
+}
+
+.bar-green  { background-color: var(--green); }
+.bar-orange { background-color: var(--orange); }
+.bar-red    { background-color: var(--red); }
+
+/* Occupancy details inside a map popup */
+.popup-occupancy {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.popup-occupancy p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ===== Operating schedule display ===== */
+.schedule {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.schedule-line {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.schedule-line strong {
+  color: var(--text);
+}
+
+/* "Open now" / "Outside operating hours" badge */
+.schedule-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.schedule-open {
+  background-color: #dcfce7;
+  color: var(--green);
+}
+
+.schedule-closed-now {
+  background-color: #fdecea;
+  color: var(--red);
+}
+
+/* ===== Admin: schedule day checkboxes ===== */
+.schedule-days {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 16px;
+}
+
+.schedule-days-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.schedule-day {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  background-color: var(--navy-light);
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ===== Admin panel ===== */
+.admin-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 2px 8px rgba(30, 58, 138, 0.08);
+  max-width: 640px;
+}
+
+.admin-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 180px;
+}
+
+.admin-field span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.admin-field select {
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background-color: #ffffff;
+  outline: none;
+}
+
+.admin-field select:focus {
+  border-color: var(--navy);
+}
+
+.admin-button {
+  padding: 11px 22px;
+  font-size: 1rem;
+  background-color: var(--navy);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.admin-button:hover {
+  background-color: var(--navy-dark);
+}
+
+/* Occupancy input field in the admin panel */
+.admin-field input {
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+}
+
+.admin-field input:focus {
+  border-color: var(--navy);
+}
+
+/* Subheading that splits the admin panel into two parts */
+.admin-subheading {
+  color: var(--navy);
+  font-size: 1.05rem;
+  margin: 24px 0 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* Error / confirmation messages shown in red for invalid input */
+.admin-message.error {
+  background-color: #fdecea;
+  color: var(--red);
+}
+
+.admin-message {
+  margin-top: 16px;
+  color: var(--navy);
+  font-weight: 600;
+  background-color: var(--navy-light);
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+/* ===== Analytics section ===== */
+.chart-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(30, 58, 138, 0.08);
+  margin-top: 20px;
+}
+
+.chart-card h3 {
+  color: var(--navy);
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.chart-highlight {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+}
+
+/* Horizontal bar chart: one row per facility */
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chart-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chart-name {
+  width: 160px;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  color: var(--text);
+  text-align: right;
+}
+
+.chart-track {
+  flex: 1;
+  height: 22px;
+  background-color: #e8edf6;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.chart-bar {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--navy);
+  transition: width 0.4s;
+  min-width: 2px;
+}
+
+.chart-value {
+  width: 70px;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* ===== Booking system ===== */
+.booking-form-title {
+  color: var(--navy);
+  font-size: 1.05rem;
+  margin-bottom: 14px;
+}
+
+.booking-list {
+  list-style: none;
+}
+
+.booking-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  background-color: #ffffff;
+}
+
+.booking-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.booking-item-title {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.booking-item-details {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Status badges for bookings */
+.booking-status {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.booking-pending   { background-color: var(--orange); }
+.booking-approved  { background-color: var(--green); }
+.booking-rejected  { background-color: var(--red); }
+
+/* Approve / reject buttons in the admin list */
+.booking-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.booking-action-btn {
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.approve-btn {
+  background-color: var(--green);
+}
+
+.reject-btn {
+  background-color: var(--red);
+}
+
+/* ===== Notification bell and panel ===== */
+.notif-wrap {
+  margin-top: 20px;
+  position: relative;
+}
+
+.notif-bell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #c7d2fe;
+  font-size: 0.95rem;
+  padding: 8px 12px;
+  border-radius: 8px;
+  position: relative;
+}
+
+.notif-bell:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.notif-icon {
+  font-size: 1.2rem;
+}
+
+.notif-badge {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  background-color: var(--red);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: bold;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.notif-panel {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 8px;
+  width: 320px;
+  max-height: 420px;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  z-index: 50;
+}
+
+.notif-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.notif-panel-head h3 {
+  color: var(--navy);
+  font-size: 1rem;
+}
+
+.notif-panel-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.notif-small-btn {
+  font-size: 0.75rem;
+  padding: 5px 10px;
+  border: 1px solid var(--navy);
+  background-color: #ffffff;
+  color: var(--navy);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.notif-small-btn:hover {
+  background-color: var(--navy-light);
+}
+
+.notif-list {
+  list-style: none;
+}
+
+.notif-item {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.notif-item:hover {
+  background-color: var(--navy-light);
+}
+
+.notif-item.unread {
+  background-color: #f0f4ff;
+}
+
+.notif-item-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.notif-item-title {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.notif-item-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.notif-item-time {
+  font-size: 0.72rem;
+  color: #9aa5b8;
+  margin-top: 4px;
+}
+
+.notif-item.read .notif-item-title {
+  color: #9aa5b8;
+  font-weight: normal;
+}
+
+.notif-empty {
+  padding: 20px 16px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.notif-footnote {
+  padding: 10px 16px;
+  font-size: 0.7rem;
+  color: #9aa5b8;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== About section ===== */
+.about-text {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.about-text strong {
+  color: var(--text);
+}
+
+.about-list {
+  list-style: none;
+}
+
+.about-list li {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  padding: 6px 0 6px 24px;
+  position: relative;
+}
+
+.about-list li::before {
+  content: "•";
+  color: var(--navy);
+  font-weight: bold;
+  position: absolute;
+  left: 8px;
+}
+
+/* ===== Campus map ===== */
+.map-disclaimer {
+  background-color: var(--navy-light);
+  color: var(--navy);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+
+.map-layout {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.campus-map {
+  position: relative;
+  flex: 1;
+  min-height: 440px;
+  background-color: #e8f0e4; /* light green "grass" */
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(30, 58, 138, 0.08);
+}
+
+/* Roads */
+.map-road {
+  position: absolute;
+  background-color: #d5dae2;
+}
+
+.map-road-horizontal {
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 26px;
+  border-top: 2px dashed #ffffff;
+  border-bottom: 2px dashed #ffffff;
+}
+
+.map-road-vertical {
+  top: 0;
+  left: 45%;
+  width: 26px;
+  height: 100%;
+  border-left: 2px dashed #ffffff;
+  border-right: 2px dashed #ffffff;
+}
+
+/* Lake */
+.map-lake {
+  position: absolute;
+  right: 4%;
+  bottom: 6%;
+  width: 22%;
+  height: 26%;
+  background-color: #bfdbfe;
+  border-radius: 48% 52% 55% 45% / 55% 48% 52% 45%;
+}
+
+/* Trees: simple circle + trunk look */
+.map-tree {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background-color: #86c79a;
+  border-radius: 50%;
+}
+
+.map-tree-1 { left: 12%; top: 14%; }
+.map-tree-2 { left: 70%; top: 68%; }
+.map-tree-3 { left: 30%; top: 78%; }
+
+/* Map labels */
+.map-label {
+  position: absolute;
+  font-size: 0.7rem;
+  color: #8b95a5;
+}
+
+.map-label-lake {
+  right: 5%;
+  bottom: 18%;
+  color: #4a7ab5;
+}
+
+/* Facility markers */
+.marker {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s;
+  font-size: 13px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.marker:hover {
+  transform: scale(1.15);
+}
+
+/* Highlight effect when a facility list item is clicked */
+.marker-highlight {
+  animation: marker-pulse 1s ease-in-out 3;
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+@keyframes marker-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.35); }
+}
+
+/* Building name beside each marker */
+.marker-label {
+  position: absolute;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #374151;
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 2px 7px;
+  border-radius: 6px;
+  pointer-events: none; /* clicks pass through to the marker below */
+  white-space: nowrap;
+}
+
+/* Category icon inside each marker */
+.marker-icon {
+  pointer-events: none;
+}
+
+/* Legend + reset button row */
+.map-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.map-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.reset-button {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  background-color: #ffffff;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.reset-button:hover {
+  background-color: var(--navy-light);
+}
+
+.marker-available { background-color: var(--green); }
+.marker-occupied  { background-color: var(--orange); }
+.marker-closed    { background-color: var(--red); }
+
+/* Popup shown when a marker is clicked.
+   z-index keeps it above markers, labels and map scenery. */
+.map-popup {
+  position: absolute;
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  width: 230px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  z-index: 30;
+}
+
+.map-popup h3 {
+  color: var(--navy);
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.map-popup .popup-location {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+.popup-close {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 1rem;
+  color: #888;
+  cursor: pointer;
+}
+
+/* Facility list beside the map */
+.map-side-list {
+  width: 250px;
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(30, 58, 138, 0.08);
+  flex-shrink: 0;
+}
+
+.map-side-list h3 {
+  color: var(--navy);
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.map-side-list ul {
+  list-style: none;
+}
+
+.map-side-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.map-side-list li:hover {
+  background-color: var(--navy-light);
+}
+
+.list-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.list-dot-available { background-color: var(--green); }
+.list-dot-occupied  { background-color: var(--orange); }
+.list-dot-closed    { background-color: var(--red); }
+
+/* ===== Utility ===== */
+.no-results {
+  color: var(--text-muted);
+  padding: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .map-layout {
+    flex-direction: column;
+  }
+
+  .map-side-list {
+    width: 100%;
+  }
+
+  /* Charts stack their labels above the bars on small screens */
+  .chart-row {
+    flex-wrap: wrap;
+  }
+
+  .chart-name {
+    width: 100%;
+    text-align: left;
+  }
+
+  .chart-track {
+    flex-basis: 100%;
+  }
+}
+
+/* ===== Mobile: sidebar becomes a top bar ===== */
+@media (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .sidebar-logo {
+    margin-bottom: 16px;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .nav-link {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+
+  /* In the mobile top bar the panel must open downward */
+  .notif-wrap {
+    margin-top: 0;
+  }
+
+  .notif-panel {
+    bottom: auto;
+    top: 100%;
+    margin-bottom: 0;
+    margin-top: 8px;
+    left: auto;
+    right: 0;
+    width: 280px;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .main-content {
+    padding: 20px 16px;
+  }
+
+  .page-header h2 {
+    font-size: 1.35rem;
+  }
+}
